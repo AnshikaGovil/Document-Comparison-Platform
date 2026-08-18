@@ -1,0 +1,58 @@
+# models/REGISTRY.toml
+#
+# plan.md §2.4: model licences recorded with model-card URL, SHA, licence
+# and retrieval date. Licences DO change (DINOv2 became more permissive
+# after community pressure; DINOv3 went the other way), so this file is
+# the thing a quarterly re-audit reads.
+
+[llm_qwen3_4b]
+component   = "C24"
+role        = "selected"
+repo_id     = "unsloth/Qwen3-4B-Instruct-2507-GGUF"
+filename    = "Qwen3-4B-Instruct-2507-Q4_K_M.gguf"
+path        = "Qwen3-4B-Instruct-2507-Q4_K_M.gguf"
+license     = "Apache-2.0"
+model_card  = "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507"
+sha256      = "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597"
+size_bytes  = 2497281120
+retrieved   = "2026-08-12"
+note        = "Substitution for plan.md §4.6's Qwen3-32B AWQ on vLLM, which needs ~20 GB VRAM against this machine's 4 GB. Largest Qwen3 GGUF that holds weights AND an 8K KV cache on-device."
+
+[llm_qwen3_1_7b]
+component   = "C24"
+role        = "fallback"
+repo_id     = "unsloth/Qwen3-1.7B-GGUF"
+filename    = "Qwen3-1.7B-Q4_K_M.gguf"
+path        = "Qwen3-1.7B-Q4_K_M.gguf"
+license     = "Apache-2.0"
+model_card  = "https://huggingface.co/Qwen/Qwen3-1.7B"
+sha256      = "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897"
+size_bytes  = 1107409472
+retrieved   = "2026-08-12"
+note        = "Head-to-head alternative for the Step 3 C24 eval. Same family, so one tokenizer and one serving config, per plan.md §4.6."
+
+[emb_qwen3_0_6b]
+component   = "C18"
+role        = "selected"
+repo_id     = "Qwen/Qwen3-Embedding-0.6B-GGUF"
+filename    = "Qwen3-Embedding-0.6B-Q8_0.gguf"
+path        = "Qwen3-Embedding-0.6B-Q8_0.gguf"
+license     = "Apache-2.0"
+model_card  = "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B"
+sha256      = "06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439"
+size_bytes  = 639150592
+retrieved   = "2026-08-12"
+note        = "plan.md §4.4's own CPU/degraded tier. The 4B GPU tier cannot co-reside with the C24 model in 4 GB of VRAM."
+
+[emb_bge_m3]
+component   = "C18"
+role        = "fallback"
+repo_id     = "gpustack/bge-m3-GGUF"
+filename    = "bge-m3-Q8_0.gguf"
+path        = "bge-m3-Q8_0.gguf"
+license     = "MIT"
+model_card  = "https://huggingface.co/BAAI/bge-m3"
+sha256      = "950f4a8e5e19477a6d3c26d2f162233c20002c601f75e4b002e3239997821167"
+size_bytes  = 634553760
+retrieved   = "2026-08-12"
+note        = "plan.md §4.4's named tested fallback. Step 3 runs it head-to-head."

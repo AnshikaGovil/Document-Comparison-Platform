@@ -1,0 +1,22 @@
+# Optional ML extras — C26 entailment verification (design_document.md §4.5.4 L4).
+#
+# Split out from requirements.txt deliberately. Step 0 measured ~3 GB free RAM on
+# the reference machine and DeBERTa-v3-large needs ~1.6 GB resident, so this is
+# opt-in rather than assumed. When absent, app/ai/entailment.py reports itself
+# unavailable and Layer 4 is skipped — entries stay `unverified` and are never
+# marked verified on no evidence.
+#
+# Install the CPU build of torch: the 4 GB GPU is reserved for the C24 report
+# model, and the two will not co-reside.
+#
+#   pip install -r requirements-ml.txt --extra-index-url https://download.pytorch.org/whl/cpu
+
+torch>=2.5                    # BSD-3-Clause
+transformers>=4.46            # Apache-2.0
+sentencepiece>=0.2            # Apache-2.0 (DeBERTa-v3 tokenizer)
+
+# C19 named-entity diffing (design_document.md §4.4.4 signal 4). Without spaCy
+# the entity signal falls back to a capitalised-span heuristic and reports
+# `entity_method="heuristic"` so a reader is never misled about which produced it.
+#   after install:  python -m spacy download en_core_web_sm
+spacy>=3.8                    # MIT

@@ -1,0 +1,66 @@
+# ---------------------------------------------------------------------------
+# Environments and dependencies — reconstructable from the manifests
+# ---------------------------------------------------------------------------
+.venv/
+venv/
+env/
+node_modules/
+
+# ---------------------------------------------------------------------------
+# Python build and cache artifacts
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+*.egg
+
+# ---------------------------------------------------------------------------
+# Frontend build output
+# ---------------------------------------------------------------------------
+frontend/dist/
+*.tsbuildinfo
+.vite/
+
+# ---------------------------------------------------------------------------
+# Model weights — ~4.6 GB of GGUF. scripts/download_models.py fetches these
+# from models/REGISTRY.toml, which IS tracked.
+# ---------------------------------------------------------------------------
+models/*.gguf
+models/*.bin
+models/*.safetensors
+models/.cache/
+models/download.log
+
+# ---------------------------------------------------------------------------
+# Evaluation corpus — the two README.md files are tracked because they are the
+# documentation for the corpus; the PDFs themselves are not redistributable
+# from a public repository. real_world_corpus/README.md records the provenance:
+# research_papers/ are third-party copyrighted arXiv PDFs, and contracts/ are
+# state and municipal public records, which is not the same as public domain.
+# ---------------------------------------------------------------------------
+real_world_corpus/**/*.pdf
+real_world_corpus/**/*.PDF
+
+# ---------------------------------------------------------------------------
+# Local-only material: demo recordings (85 MB), outreach draft, working notes
+# ---------------------------------------------------------------------------
+*.mp4
+email.txt
+project_understanding.md
+
+# ---------------------------------------------------------------------------
+# Runtime scratch and editor/OS noise
+# ---------------------------------------------------------------------------
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp

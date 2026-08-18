@@ -1,0 +1,339 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design tokens
+   ==========================================================================
+
+   One palette, defined twice — once for light, once for dark — and referenced
+   everywhere through semantic names. Components ask for `border-line` or
+   `text-muted`, never for `slate-300`, which is what keeps the two themes from
+   drifting apart: a component that never names a raw colour cannot be right in
+   one theme and wrong in the other.
+
+   The neutral ramp is very slightly warm (a few hundredths of chroma around hue
+   85). Pure greys read as screen chrome; a warm neutral reads as paper, which is
+   what this tool is showing. The dark ramp is cooled to hue 260 for the same
+   reason in reverse — a warm dark reads as sepia, not as an instrument.
+
+   Accent is a single deep blue, used only where the eye must go: the active tab,
+   the focus ring, the primary action, a link. Nothing decorative is accented,
+   because the document content carries red/green/amber and an accent that
+   competes with the diff colours makes the diff harder to read.               */
+
+:root {
+  color-scheme: light;
+
+  --c-canvas: oklch(0.982 0.002 85);
+  --c-surface: oklch(1 0 0);
+  --c-surface-2: oklch(0.968 0.003 85);
+  --c-surface-3: oklch(0.945 0.004 85);
+
+  --c-line: oklch(0.905 0.004 85);
+  --c-line-soft: oklch(0.945 0.003 85);
+  --c-line-strong: oklch(0.82 0.006 85);
+
+  --c-ink: oklch(0.24 0.008 80);
+  --c-ink-2: oklch(0.46 0.008 80);
+  --c-ink-3: oklch(0.62 0.007 80);
+
+  --c-accent: oklch(0.52 0.125 258);
+  --c-accent-hover: oklch(0.46 0.13 258);
+  --c-accent-soft: oklch(0.955 0.022 258);
+  --c-accent-line: oklch(0.86 0.05 258);
+  --c-on-accent: oklch(0.99 0 0);
+
+  --c-ins: oklch(0.55 0.13 152);
+  --c-ins-soft: oklch(0.94 0.05 152);
+  --c-del: oklch(0.53 0.17 26);
+  --c-del-soft: oklch(0.945 0.04 26);
+  --c-rep: oklch(0.58 0.12 72);
+  --c-rep-soft: oklch(0.955 0.05 78);
+  --c-mov: oklch(0.52 0.14 292);
+  --c-mov-soft: oklch(0.955 0.035 292);
+
+  --c-high: oklch(0.53 0.17 26);
+  --c-high-soft: oklch(0.955 0.035 26);
+  --c-med: oklch(0.56 0.13 66);
+  --c-med-soft: oklch(0.96 0.045 78);
+  --c-low: oklch(0.5 0.02 85);
+  --c-low-soft: oklch(0.955 0.004 85);
+
+  --shadow-panel: 0 1px 2px oklch(0.2 0.01 85 / 0.05),
+                  0 1px 1px oklch(0.2 0.01 85 / 0.04);
+  --shadow-raised: 0 1px 3px oklch(0.2 0.01 85 / 0.07),
+                   0 8px 24px -12px oklch(0.2 0.01 85 / 0.18);
+  --shadow-page: 0 1px 2px oklch(0.2 0.01 85 / 0.08),
+                 0 12px 28px -14px oklch(0.2 0.01 85 / 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --c-canvas: oklch(0.185 0.006 260);
+    --c-surface: oklch(0.225 0.007 260);
+    --c-surface-2: oklch(0.26 0.008 260);
+    --c-surface-3: oklch(0.295 0.009 260);
+
+    --c-line: oklch(0.315 0.009 260);
+    --c-line-soft: oklch(0.265 0.008 260);
+    --c-line-strong: oklch(0.42 0.011 260);
+
+    --c-ink: oklch(0.93 0.004 260);
+    --c-ink-2: oklch(0.74 0.007 260);
+    --c-ink-3: oklch(0.6 0.009 260);
+
+    --c-accent: oklch(0.7 0.12 258);
+    --c-accent-hover: oklch(0.77 0.12 258);
+    --c-accent-soft: oklch(0.31 0.05 258);
+    --c-accent-line: oklch(0.42 0.08 258);
+    --c-on-accent: oklch(0.16 0.02 258);
+
+    --c-ins: oklch(0.76 0.15 152);
+    --c-ins-soft: oklch(0.3 0.06 152);
+    --c-del: oklch(0.72 0.16 26);
+    --c-del-soft: oklch(0.31 0.07 26);
+    --c-rep: oklch(0.8 0.13 78);
+    --c-rep-soft: oklch(0.32 0.06 78);
+    --c-mov: oklch(0.76 0.13 292);
+    --c-mov-soft: oklch(0.31 0.06 292);
+
+    --c-high: oklch(0.72 0.16 26);
+    --c-high-soft: oklch(0.31 0.07 26);
+    --c-med: oklch(0.8 0.13 78);
+    --c-med-soft: oklch(0.31 0.06 78);
+    --c-low: oklch(0.72 0.01 260);
+    --c-low-soft: oklch(0.28 0.008 260);
+
+    --shadow-panel: 0 1px 2px oklch(0 0 0 / 0.4);
+    --shadow-raised: 0 2px 4px oklch(0 0 0 / 0.4),
+                     0 12px 28px -14px oklch(0 0 0 / 0.6);
+    --shadow-page: 0 2px 6px oklch(0 0 0 / 0.5),
+                   0 16px 32px -16px oklch(0 0 0 / 0.7);
+  }
+}
+
+@theme inline {
+  --font-sans: "Inter var", "Inter", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono",
+    "Roboto Mono", Menlo, Consolas, monospace;
+
+  --color-canvas: var(--c-canvas);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-surface-3: var(--c-surface-3);
+
+  --color-line: var(--c-line);
+  --color-line-soft: var(--c-line-soft);
+  --color-line-strong: var(--c-line-strong);
+
+  --color-ink: var(--c-ink);
+  --color-ink-2: var(--c-ink-2);
+  --color-muted: var(--c-ink-3);
+
+  --color-accent: var(--c-accent);
+  --color-accent-hover: var(--c-accent-hover);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-accent-line: var(--c-accent-line);
+  --color-on-accent: var(--c-on-accent);
+
+  --color-ins: var(--c-ins);
+  --color-ins-soft: var(--c-ins-soft);
+  --color-del: var(--c-del);
+  --color-del-soft: var(--c-del-soft);
+  --color-rep: var(--c-rep);
+  --color-rep-soft: var(--c-rep-soft);
+  --color-mov: var(--c-mov);
+  --color-mov-soft: var(--c-mov-soft);
+
+  --color-high: var(--c-high);
+  --color-high-soft: var(--c-high-soft);
+  --color-med: var(--c-med);
+  --color-med-soft: var(--c-med-soft);
+  --color-low: var(--c-low);
+  --color-low-soft: var(--c-low-soft);
+
+  --shadow-panel: var(--shadow-panel);
+  --shadow-raised: var(--shadow-raised);
+  --shadow-page: var(--shadow-page);
+
+  --radius-sharp: 3px;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+/* Inside `@layer base`, and that is not cosmetic. Tailwind v4 puts its own
+   rules in cascade layers, and *unlayered* CSS beats every layer — so this
+   selector written at the top level silently overrode `border-transparent`,
+   `border-accent` and every other border utility in the app. The visible
+   symptom was subtle enough to ship: inactive tabs grew a grey underline and
+   the active tab's accent underline turned grey with it. */
+@layer base {
+  * {
+    border-color: var(--c-line);
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--c-canvas);
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+  /* Inter's disambiguated glyphs, ignored by every other family in the stack.
+     `l` vs `1` vs `I` matters in a tool that shows clause numbers and file
+     paths side by side. */
+  font-feature-settings: "cv05" 1, "cv09" 1, "ss03" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Figures are read by comparison — a digit must not change width between one
+   row and the next, or a column of scores visibly shivers. */
+.tabular,
+[class*="tabular-nums"] {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: color-mix(in oklch, var(--c-accent) 22%, transparent);
+}
+
+/* Focus visibility is a hard a11y requirement (plan.md FE-4.6), and a ring is
+   the one place the accent is allowed to shout. */
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Scrollbars: present enough to grab, quiet enough to ignore. A document
+   comparison is mostly scrollbars by area, and the browser default chrome-grey
+   is the loudest thing on the page once the palette around it is this soft. */
+* {
+  scrollbar-color: var(--c-line-strong) transparent;
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--c-line-strong);
+  border: 3px solid var(--c-canvas);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--c-ink-3);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ==========================================================================
+   Components
+   ========================================================================== */
+
+/* Inline diff marks. Defined here rather than as utility soup at every call
+   site because they are the product: the exact tint that makes a deletion
+   legible against body text at 13px, without bleeding into the line above, is
+   a decision worth making once. */
+.mark-ins,
+.mark-del,
+.mark-mov {
+  border-radius: 2px;
+  padding: 0.5px 1px;
+  margin: 0 -0.5px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.mark-ins {
+  background: color-mix(in oklch, var(--c-ins) 20%, transparent);
+  color: color-mix(in oklch, var(--c-ins) 70%, var(--c-ink));
+  text-decoration: none;
+  box-shadow: inset 0 -1px 0 color-mix(in oklch, var(--c-ins) 45%, transparent);
+}
+
+.mark-del {
+  background: color-mix(in oklch, var(--c-del) 18%, transparent);
+  color: color-mix(in oklch, var(--c-del) 70%, var(--c-ink));
+  text-decoration-line: line-through;
+  text-decoration-color: color-mix(in oklch, var(--c-del) 65%, transparent);
+  text-decoration-thickness: 1px;
+}
+
+.mark-mov {
+  background: color-mix(in oklch, var(--c-mov) 16%, transparent);
+  color: color-mix(in oklch, var(--c-mov) 70%, var(--c-ink));
+  box-shadow: inset 0 -1px 0 color-mix(in oklch, var(--c-mov) 50%, transparent);
+}
+
+/* Indeterminate activity bar for the AI report while analysis is generating.
+   Deliberately indeterminate: the report does not state how many changes it
+   covers, so a bar filling to a fraction would reintroduce exactly the number
+   the view is meant not to show — and while the model is running, "still
+   working" is the only honest thing to report anyway. */
+@keyframes indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+.bar-indeterminate {
+  width: 33%;
+  animation: indeterminate 1.6s ease-in-out infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Entries arrive one at a time over minutes. Without a transition they pop in
+   and the eye reads the jump as a layout bug rather than as an arrival. */
+.rise {
+  animation: rise 0.22s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar-indeterminate {
+    width: 100%;
+    animation: none;
+    opacity: 0.6;
+  }
+
+  .rise {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
